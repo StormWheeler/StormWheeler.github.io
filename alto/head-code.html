@@ -1,7 +1,3 @@
-<!-- Frame protection: on altioraai.com the site can't be shown inside another website's frame (stops click-jacking). Webflow can't send the X-Frame-Options / frame-ancestors header, so the page does it: if framed, it hides itself and opens the real page instead. The Webflow test site (webflow.io) is left alone so the Webflow editor keeps working. -->
-<style>html.alt-framed,html.alt-framed body{display:none!important}</style>
-<script>(function(){try{if(self===top||!/(^|\.)altioraai\.com$/.test(location.hostname))return}catch(e){}document.documentElement.className+=' alt-framed';try{top.location.replace(location.href)}catch(e){}})();</script>
-
 <!-- Altiora language switch (early part): applies the chosen language before the page paints -->
 <script>
 (function () {
