@@ -12,9 +12,9 @@
     'hf-m': ['6b03ad53bc1d9c6c342936ed_redo-hf-m-0', '6b03ad53353012da777ac605_redo-hf-m-1', '6b03ad53353012da777ac617_redo-hf-m-2', '6b03ad9ab36f13775fe4d446_redo-hf-m-3'],
     'tf-d': ['6b03ad9a3ef7575a2bd76061_redo-tf-d-0', '6b03ad9a52495f9b0913086e_redo-tf-d-1', '6b03ad9a1cf1a4a6ac18feff_redo-tf-d-2', '6b03ad9a52495f9b0913087c_redo-tf-d-3'],
     'tf-m': ['6b03ad9a3ef7575a2bd7609e_redo-tf-m-0', '6b03addd3ef7575a2bd77db7_redo-tf-m-1', '6b03addda1e0191048c5e40e_redo-tf-m-2', '6b03addd2c2c80a0f3da5ba0_redo-tf-m-3'],
-    rc: '6b04d15f7aefe51da5c1aa32_redo-rc-hq', poster: { home: '6b03addd353012da777afb13_redo-poster-home.jpg', tessera: '6b03addd353012da777afb26_redo-poster-tessera.jpg',
+    rc: '6b04d15f7aefe51da5c1aa32_redo-rc-hq', poster: { home: '6b03addd353012da777afb13_redo-poster-home.jpg', tessera: '6b0be66237851013e385bd38_redo-tessera-room-d.jpg',
       'home-p': '6b050d3fb47e1578e3dff820_redo-poster-home-p.jpg', 'home-x': '6b050d3f7a1bf6b0b5977fbf_redo-poster-home-x.jpg',
-      'tessera-p': '6b050d407a1bf6b0b5977ff3_redo-poster-tessera-p.jpg', 'tessera-x': '6b050d407a1bf6b0b597800e_redo-poster-tessera-x.jpg' }
+      'tessera-p': '6b0be66254293114e0e519b5_redo-tessera-room-p.jpg', 'tessera-x': '6b0be6623953a0338240b16f_redo-tessera-room-x.jpg' }
   };
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Layout modes: narrow = phone/tablet held upright (stacked layout); seq = screens too small to show the
@@ -176,7 +176,8 @@
   }
   var homeEl = $('rx-home'), tessEl = $('rx-tessera'), rcEl = $('rx-recall');
   var homeFilm = film($('rx-home-canvas'), 'hf-' + tier, tier === 'p' ? .5 : .62, homeEl);
-  var tessFilm = tessEl ? film($('rx-tess-canvas'), 'tf-' + tier, .5, tessEl) : null;
+  // Tessera is keys only: no film of the room "waking" (curtains opening, lamps on). The finished room is shown as a still.
+  var tessFilm = null;
   var tierTimer = 0;
   addEventListener('resize', function () {
     clearTimeout(tierTimer);
@@ -292,7 +293,6 @@
     }
     if (tessEl && inView(tessEl)) {
       var tp = prog(tessEl); ts += (tp - ts) * (reduce ? 1 : .14); var k = reduce ? 1 : ts;
-      tessFilm.draw(k);
       // Tessera is keys only: the panel shows arrival steps (check-in approved, key on the phone, room ready)
       setTxt(tL, T(k > .14 ? 'Approved' : 'Pending')); setTxt(tC, T(k > .4 ? 'On your phone' : 'Waiting')); setTxt(tS, T(k > .7 ? 'Ready' : 'Preparing'));
       tS.style.color = k > .7 ? '#7FD3A5' : '';
