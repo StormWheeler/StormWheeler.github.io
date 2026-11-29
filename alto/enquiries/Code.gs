@@ -14,7 +14,9 @@ var SHEET_NAME = 'Enquiries';
 var TZ = 'Asia/Dubai';
 var HEADERS = ['Received (Dubai)', 'Form', 'Name', 'Email', 'Phone', 'Message', 'Consent',
                'Page', 'Status', 'Last contact', 'Notes', 'Submission ID'];
-var STATUSES = ['New', 'Contacted', 'Qualified', 'Client', 'Not a fit', 'Closed'];
+var STATUSES = ['New', 'Contacted', 'Qualified', 'Client', 'Not a fit', 'Closed', 'Spam'];
+// Longest value kept per field; anything longer is cut (stops oversized posts filling the sheet)
+var LIMITS = { name: 120, email: 254, phone: 40, message: 4000, consent: 10, form: 100, page: 200, id: 100 };
 var RETENTION_MONTHS = 24; // Privacy notice: enquiries kept up to 24 months after last contact
 
 /* ------------------------------------------------------------------ */
@@ -105,12 +107,34 @@ function pick(data, names) {
   return '';
 }
 
+/**
+ * Makes a value safe to write into the sheet: cuts it to its limit and, if it starts with a
+ * character a spreadsheet reads as a formula (= + - @, tab or return), adds a leading apostrophe
+ * so it is stored as plain text and can never run as a formula or link.
+ */
+function safe(v, max) {
+  var s = String(v == null ? '' : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim();
+  if (s.length > max) s = s.slice(0, max) + '…';
+  return /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
+}
+
+/** True when an enquiry looks like spam. It is still saved (Status "Spam") but no alert is sent. */
+function looksLikeSpam(row) {
+  var links = (row.message.match(/https?:\/\/|www\./gi) || []).length + (row.name.match(/https?:\/\/|www\./gi) || []).length;
+  if (links > 2) return true;
+  if (/https?:\/\/|www\./i.test(row.name)) return true;
+  if (row.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(row.email)) return true;
+  if (/\b(viagra|casino|crypto ?invest|seo services|backlinks?|loan offer)\b/i.test(row.message)) return true;
+  return false;
+}
+
 function handleSubmission(p) {
   var data = p.data || p.d || {};
-  var id = String(p.id || p._id || '');
-  var formName = p.name || p.formName || 'Website form';
+  var id = safe(p.id || p._id || '', LIMITS.id);
+  var formName = safe(p.name || p.formName || 'Website form', LIMITS.form);
   var when = p.submittedAt ? new Date(p.submittedAt) : new Date();
 
+  var row, spam;
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
@@ -119,23 +143,29 @@ function handleSubmission(p) {
     if (!sh) { setup(); sh = ss.getSheetByName(SHEET_NAME); }
 
     // Ignore repeats of the same submission (Webflow may retry a delivery)
-    if (id && sh.getLastRow() > 1 && sh.getRange(2, 12, sh.getLastRow() - 1, 1).createTextFinder(id).matchEntireCell(true).findNext()) return;
+    if (id && sh.getLastRow() > 1 && sh.getRange(2, 12, sh.getLastRow() - 1, 1).createTextFinder(id.replace(/^'/, '')).matchEntireCell(true).findNext()) return;
 
-    var row = {
+    var raw = {
       name: pick(data, ['Name', 'name', 'Full name']),
       email: pick(data, ['Email', 'Email address', 'Work email']),
       phone: pick(data, ['Phone', 'Phone number']),
       message: pick(data, ['Message', 'What would you like to talk about?']),
       consent: pick(data, ['Privacy consent', 'Privacy-consent'])
     };
+    spam = looksLikeSpam(raw);
+    row = {};
+    for (var f in raw) row[f] = safe(raw[f], LIMITS[f]);
+    if (isNaN(when)) when = new Date();
     sh.appendRow([
       Utilities.formatDate(when, TZ, 'yyyy-MM-dd HH:mm'), formName, row.name, row.email, row.phone,
-      row.message, /^(true|on|yes)$/i.test(row.consent) ? 'Yes' : (row.consent || 'No'),
-      p.publishedPath || '', 'New', '', '', id
+      row.message, /^(true|on|yes)$/i.test(raw.consent) ? 'Yes' : 'No',
+      safe(p.publishedPath || '', LIMITS.page), spam ? 'Spam' : 'New', '', '', id
     ]);
   } finally {
     lock.releaseLock();
   }
+
+  if (spam) return; // kept in the sheet as "Spam", no alert
 
   // Summary only: the message itself stays in the spreadsheet
   var lines = ['New website enquiry · ' + formName];
