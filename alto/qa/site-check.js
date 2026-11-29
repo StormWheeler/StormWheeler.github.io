@@ -16,7 +16,7 @@ const SIZES = [
   { name: 'tablet', width: 768, height: 1024, mobile: true },
   { name: 'desktop', width: 1366, height: 900, mobile: false },
 ];
-const OUT = process.argv[2] || path.join(process.cwd(), 'site-check-out');
+const OUT = process.argv[2] || path.join(__dirname, 'site-check-out');
 fs.mkdirSync(OUT, { recursive: true });
 
 async function inspect(p) {
