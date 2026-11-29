@@ -41,7 +41,7 @@
       'Hotels and venues': 'الفنادق والقاعات', 'Event teams': 'فرق الفعاليات', 'Just me': 'لي أنا', Everything: 'كل شيء',
       'Showing what matters to hotel and venue teams first.': 'نعرض أولاً ما يهم فرق الفنادق والقاعات.', 'Showing what matters to event teams first.': 'نعرض أولاً ما يهم فرق الفعاليات.',
       'Starting with Recall, the app we make for people.': 'نبدأ بـ Recall، التطبيق الذي نصنعه للأفراد.', 'Showing everything.': 'نعرض كل شيء.',
-      Waking: 'يستيقظ', Ready: 'جاهزة', Off: 'مطفأة', 'Warm, 40%': 'دافئة، 40%', Closed: 'مغلقة', Opening: 'تُفتح', Open: 'مفتوحة',
+      Ready: 'جاهزة', Preparing: 'قيد التجهيز', Pending: 'قيد المراجعة', Approved: 'تمت الموافقة', Waiting: 'بالانتظار', 'On your phone': 'على هاتفك',
       'Mini session': 'جلسة قصيرة', 'Breathe in through your nose': 'خذ نفساً من أنفك', 'Long, slow breath out': 'زفير طويل وبطيء', Skip: 'تخطٍّ',
       'Watch · tap when the counter starts': 'Watch · اضغط عندما يبدأ العدّاد', "3 taps. Don't tap before it starts.": '3 ضغطات. لا تضغط قبل أن يبدأ.', 'Wait…': 'انتظر…', 'Too soon': 'مبكر جداً',
       'Words · memorise': 'Words · احفظ', 'Words · pick the 4 you saw': 'Words · اختر الكلمات الأربع التي رأيتها', 'Check my answers': 'تحقّق من إجاباتي', 'Session done': 'انتهت الجلسة',
@@ -54,7 +54,7 @@
       'Hotels and venues': 'Отели и площадки', 'Event teams': 'Команды мероприятий', 'Just me': 'Только я', Everything: 'Всё',
       'Showing what matters to hotel and venue teams first.': 'Сначала показываем то, что важно командам отелей и площадок.', 'Showing what matters to event teams first.': 'Сначала показываем то, что важно командам мероприятий.',
       'Starting with Recall, the app we make for people.': 'Начинаем с Recall — приложения, которое мы делаем для людей.', 'Showing everything.': 'Показываем всё.',
-      Waking: 'Просыпается', Ready: 'Готов', Off: 'Выкл.', 'Warm, 40%': 'Тёплый, 40%', Closed: 'Закрыты', Opening: 'Открываются', Open: 'Открыты',
+      Ready: 'Готов', Preparing: 'Готовится', Pending: 'Ожидает', Approved: 'Одобрено', Waiting: 'Ожидание', 'On your phone': 'На телефоне',
       'Mini session': 'Мини-сессия', 'Breathe in through your nose': 'Вдохните через нос', 'Long, slow breath out': 'Долгий, медленный выдох', Skip: 'Пропустить',
       'Watch · tap when the counter starts': 'Watch · нажмите, когда запустится счётчик', "3 taps. Don't tap before it starts.": '3 нажатия. Не нажимайте раньше старта.', 'Wait…': 'Ждите…', 'Too soon': 'Слишком рано',
       'Words · memorise': 'Words · запомните', 'Words · pick the 4 you saw': 'Words · выберите 4 слова, которые видели', 'Check my answers': 'Проверить ответы', 'Session done': 'Сессия завершена',
@@ -67,7 +67,7 @@
       'Hotels and venues': '酒店与场馆', 'Event teams': '活动团队', 'Just me': '我自己', Everything: '全部',
       'Showing what matters to hotel and venue teams first.': '优先展示对酒店和场馆团队重要的内容。', 'Showing what matters to event teams first.': '优先展示对活动团队重要的内容。',
       'Starting with Recall, the app we make for people.': '从 Recall 开始——我们为个人打造的应用。', 'Showing everything.': '展示全部内容。',
-      Waking: '唤醒中', Ready: '已就绪', Off: '关', 'Warm, 40%': '暖光，40%', Closed: '已关闭', Opening: '正在打开', Open: '已打开',
+      Ready: '已就绪', Preparing: '准备中', Pending: '待审核', Approved: '已批准', Waiting: '等待中', 'On your phone': '已在手机上',
       'Mini session': '迷你练习', 'Breathe in through your nose': '用鼻子吸气', 'Long, slow breath out': '缓慢地长呼气', Skip: '跳过',
       'Watch · tap when the counter starts': 'Watch · 计数开始时点按', "3 taps. Don't tap before it starts.": '点按 3 次。开始前不要点。', 'Wait…': '等待…', 'Too soon': '太早了',
       'Words · memorise': 'Words · 记住', 'Words · pick the 4 you saw': 'Words · 选出你看到的 4 个词', 'Check my answers': '检查答案', 'Session done': '练习完成',
@@ -80,7 +80,7 @@
       'Hotels and venues': 'होटल और वेन्यू', 'Event teams': 'इवेंट टीमें', 'Just me': 'सिर्फ़ मैं', Everything: 'सब कुछ',
       'Showing what matters to hotel and venue teams first.': 'पहले वह दिखा रहे हैं जो होटल और वेन्यू टीमों के लिए ज़रूरी है।', 'Showing what matters to event teams first.': 'पहले वह दिखा रहे हैं जो इवेंट टीमों के लिए ज़रूरी है।',
       'Starting with Recall, the app we make for people.': 'Recall से शुरुआत, वह ऐप जो हम लोगों के लिए बनाते हैं।', 'Showing everything.': 'सब कुछ दिखा रहे हैं।',
-      Waking: 'जाग रहा है', Ready: 'तैयार', Off: 'बंद', 'Warm, 40%': 'गर्म, 40%', Closed: 'बंद', Opening: 'खुल रहे हैं', Open: 'खुले',
+      Ready: 'तैयार', Preparing: 'तैयार हो रहा है', Pending: 'लंबित', Approved: 'स्वीकृत', Waiting: 'प्रतीक्षा में', 'On your phone': 'आपके फ़ोन पर',
       'Mini session': 'मिनी सेशन', 'Breathe in through your nose': 'नाक से साँस लें', 'Long, slow breath out': 'लंबी, धीमी साँस छोड़ें', Skip: 'छोड़ें',
       'Watch · tap when the counter starts': 'Watch · काउंटर शुरू होते ही टैप करें', "3 taps. Don't tap before it starts.": '3 टैप। शुरू होने से पहले टैप न करें।', 'Wait…': 'रुकिए…', 'Too soon': 'बहुत जल्दी',
       'Words · memorise': 'Words · याद करें', 'Words · pick the 4 you saw': 'Words · देखे गए 4 शब्द चुनें', 'Check my answers': 'मेरे जवाब जाँचें', 'Session done': 'सेशन पूरा',
@@ -93,7 +93,7 @@
       'Hotels and venues': 'Hôtels et lieux', 'Event teams': 'Équipes événementielles', 'Just me': 'Juste moi', Everything: 'Tout',
       'Showing what matters to hotel and venue teams first.': 'D’abord ce qui compte pour les équipes d’hôtels et de lieux.', 'Showing what matters to event teams first.': 'D’abord ce qui compte pour les équipes événementielles.',
       'Starting with Recall, the app we make for people.': 'On commence par Recall, l’app que nous faisons pour les particuliers.', 'Showing everything.': 'Tout est affiché.',
-      Waking: 'Réveil', Ready: 'Prête', Off: 'Éteintes', 'Warm, 40%': 'Chaudes, 40 %', Closed: 'Fermés', Opening: 'S’ouvrent', Open: 'Ouverts',
+      Ready: 'Prête', Preparing: 'En préparation', Pending: 'En attente', Approved: 'Approuvé', Waiting: 'En cours', 'On your phone': 'Sur votre téléphone',
       'Mini session': 'Mini-séance', 'Breathe in through your nose': 'Inspirez par le nez', 'Long, slow breath out': 'Expirez longuement, lentement', Skip: 'Passer',
       'Watch · tap when the counter starts': 'Watch · touchez quand le compteur démarre', "3 taps. Don't tap before it starts.": '3 touches. Ne touchez pas avant le départ.', 'Wait…': 'Attendez…', 'Too soon': 'Trop tôt',
       'Words · memorise': 'Words · mémorisez', 'Words · pick the 4 you saw': 'Words · choisissez les 4 mots vus', 'Check my answers': 'Vérifier mes réponses', 'Session done': 'Séance terminée',
@@ -293,8 +293,8 @@
     if (tessEl && inView(tessEl)) {
       var tp = prog(tessEl); ts += (tp - ts) * (reduce ? 1 : .14); var k = reduce ? 1 : ts;
       tessFilm.draw(k);
-      setTxt(tT, String(Math.round(31 - 9 * Math.min(1, Math.max(0, (k - .05) / .5)))));
-      setTxt(tL, T(k > .07 ? 'Warm, 40%' : 'Off')); setTxt(tC, T(k > .62 ? 'Open' : k > .14 ? 'Opening' : 'Closed')); setTxt(tS, T(k > .7 ? 'Ready' : 'Waking'));
+      // Tessera is keys only: the panel shows arrival steps (check-in approved, key on the phone, room ready)
+      setTxt(tL, T(k > .14 ? 'Approved' : 'Pending')); setTxt(tC, T(k > .4 ? 'On your phone' : 'Waiting')); setTxt(tS, T(k > .7 ? 'Ready' : 'Preparing'));
       tS.style.color = k > .7 ? '#7FD3A5' : '';
       var jj = Math.max(0, Math.min(1, (k - .72) / .2));
       hg.style.transform = 'translateX(' + -(1 - jj) * 60 + 'px)'; hn.style.transform = 'translateX(' + (1 - jj) * 60 + 'px)';
