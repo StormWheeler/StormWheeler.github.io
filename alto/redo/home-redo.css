@@ -183,6 +183,10 @@ html[dir=rtl] .rx-game{direction:rtl}
   :root{--safe-top:var(--navh)}
   .rx-sticky{top:0;height:100vh;height:100svh}
   .rx-ribbon{top:0;transform:translateY(var(--navvis));transition:transform .32s ease}
+  /* Opening scene starts under the menu bar (not below it), so it fills the screen from the first load: its text sits
+     where it will stay once you scroll, and the bottom corner stays free for Alto's button. */
+  #rx-home{margin-top:calc(-1 * var(--navh))}
+  html[dir=rtl] #rx-home .rx-cue{padding-inline-start:64px} /* right-aligned: keep clear of Alto's button */
 }
 /* Short landscape screens (phones on their side): side-by-side layout, compact type */
 @media (orientation:landscape) and (max-height:560px){
@@ -193,6 +197,7 @@ html[dir=rtl] .rx-game{direction:rtl}
   .rx-h1{font-size:clamp(22px,8.2vh,40px)!important}
   .rx-greet{font-size:15px}.rx-eyebrow,.rx-k{font-size:11px}
   .rx-lede{font-size:14px;line-height:1.4}
+  html[dir=rtl] #rx-home .rx-beat[data-in="-1"] .rx-lede{padding-inline-start:64px} /* right-aligned text: keep clear of Alto's button */
   .rx-chip{font-size:12.5px;padding:3px 12px 3px 5px}
   .rx-cue{display:none}
   .rx-ticks{gap:6px;margin-top:0}

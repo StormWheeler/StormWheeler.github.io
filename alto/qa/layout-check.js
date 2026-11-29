@@ -1,5 +1,5 @@
 // Strict phone/tablet/desktop layout check for the home page scenes (portrait + landscape).
-// Usage: URL=https://altiora-ai.webflow.io/ node alto/qa/layout-check.js   (optional LNG=ar, ONLY=i13,galL)
+// Usage: URL=https://altiora-ai.webflow.io/ node alto/qa/layout-check.js   (optional LNG=ar, ONLY=i13,galL, NAVJS=alto/site-nav.min.js to test an unpublished AltioraNav, CSSFILE=alto/redo/dist/home-redo.min.css for an unpublished home stylesheet)
 // Flags: text clipped by the menu or screen edge, overlaps (text, phone, Alto button), sudden phone size jumps.
 const { chromium, devices } = require('playwright');
 const URL = process.env.URL || 'https://altiora-ai.webflow.io/';
@@ -17,7 +17,7 @@ const BLOCKS = ['#rx-home .rx-beat .rx-inner > *', '#rx-home .rx-cue', '#rx-ttit
 (async () => {
   const b = await chromium.launch();
   await Promise.all(CASES.map(async ([name, opt]) => {
-    const ctx = await b.newContext(opt); if (process.env.LNG) await ctx.addInitScript(l => { try { localStorage.setItem('altiora-lang', l); } catch (e) {} }, process.env.LNG); const p = await ctx.newPage(); const errs = [];
+    const ctx = await b.newContext(opt); if (process.env.LNG) await ctx.addInitScript(l => { try { localStorage.setItem('altiora-lang', l); } catch (e) {} }, process.env.LNG); if (process.env.CSSFILE) { await ctx.route(/home-redo-v\d+\.css/, r => r.fulfill({ contentType: 'text/css', headers: { 'access-control-allow-origin': '*' }, body: require('fs').readFileSync(process.env.CSSFILE, 'utf8') })); const page = require('child_process').execFileSync('curl', ['-s', URL + '?cb=' + Date.now()], { encoding: 'utf8' }).replace(/(<link[^>]*home-redo-v\d+\.css[^>]*?) integrity="[^"]*"/, '$1'); await ctx.route(u => u.href.split('?')[0] === URL, r => r.fulfill({ contentType: 'text/html; charset=utf-8', body: page })); } if (process.env.NAVJS) await ctx.route(/altioranav-[\d.]+\.js/, r => r.fulfill({ contentType: 'application/javascript', body: require('fs').readFileSync(process.env.NAVJS, 'utf8') })); const p = await ctx.newPage(); const errs = [];
     p.on('pageerror', e => errs.push(e.message));
     await p.goto(URL, { waitUntil: 'networkidle', timeout: 120000 }); await p.waitForTimeout(1500);
     const issues = new Map(); let shots = 0; let lastPw = null; const pwJumps = [];
