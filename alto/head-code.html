@@ -1,7 +1,11 @@
+<!-- Frame protection: on altioraai.com the site can't be shown inside another website's frame (stops click-jacking). Webflow can't send the X-Frame-Options / frame-ancestors header, so the page does it: if framed, it hides itself and opens the real page instead. The Webflow test site (webflow.io) is left alone so the Webflow editor keeps working. -->
+<style>html.alt-framed,html.alt-framed body{display:none!important}</style>
+<script>(function(){try{if(self===top||!/(^|\.)altioraai\.com$/.test(location.hostname))return}catch(e){}document.documentElement.className+=' alt-framed';try{top.location.replace(location.href)}catch(e){}})();</script>
+
 <!-- Altiora language switch (early part): applies the chosen language before the page paints -->
 <script>
 (function () {
-  var FILES = {"ar":"https://cdn.prod.website-files.com/68388043b4e79ad0df690cb6/6b0be1f6142c5f99d733b471_altiora-ar-v11.json","ru":"https://cdn.prod.website-files.com/68388043b4e79ad0df690cb6/6b0be1f6142c5f99d733b47f_altiora-ru-v11.json","zh":"https://cdn.prod.website-files.com/68388043b4e79ad0df690cb6/6b0be1f652f46c0e0aacf8ad_altiora-zh-v11.json","hi":"https://cdn.prod.website-files.com/68388043b4e79ad0df690cb6/6b0be1f69924d865856d0723_altiora-hi-v11.json","fr":"https://cdn.prod.website-files.com/68388043b4e79ad0df690cb6/6b0be1f697f52ca7909e5dd9_altiora-fr-v11.json"};
+  var FILES = {"ar":"https://cdn.prod.website-files.com/68388043b4e79ad0df690cb6/6b0d604ebdfd4aca4677e024_altiora-ar-v12.json","ru":"https://cdn.prod.website-files.com/68388043b4e79ad0df690cb6/6b0d604e15704232d437039c_altiora-ru-v12.json","zh":"https://cdn.prod.website-files.com/68388043b4e79ad0df690cb6/6b0d604e86aa403b83e0cd71_altiora-zh-v12.json","hi":"https://cdn.prod.website-files.com/68388043b4e79ad0df690cb6/6b0d604ed166583877b83369_altiora-hi-v12.json","fr":"https://cdn.prod.website-files.com/68388043b4e79ad0df690cb6/6b0d604e377477a8b6abd72c_altiora-fr-v12.json"};
   var l = 'en';
   try {
     var q = new URLSearchParams(location.search).get('lang');

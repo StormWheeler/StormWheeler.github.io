@@ -18,6 +18,7 @@ var STATUSES = ['New', 'Contacted', 'Qualified', 'Client', 'Not a fit', 'Closed'
 // Longest value kept per field; anything longer is cut (stops oversized posts filling the sheet)
 var LIMITS = { name: 120, email: 254, phone: 40, message: 4000, consent: 10, form: 100, page: 200, id: 100 };
 var RETENTION_MONTHS = 24; // Privacy notice: enquiries kept up to 24 months after last contact
+var SPAM_RETENTION_DAYS = 30; // rows marked "Spam" are deleted 30 days after they arrived
 
 /* ------------------------------------------------------------------ */
 /* One-time setup                                                      */
@@ -191,15 +192,19 @@ function sendTelegram(text) {
 /* Retention (runs daily at 03:00 Dubai)                               */
 /* ------------------------------------------------------------------ */
 
-/** Deletes enquiries older than 24 months since last contact, except rows marked "Client". */
+/** Deletes enquiries older than 24 months since last contact, except rows marked "Client".
+ *  Rows marked "Spam" are deleted 30 days after they arrived (they can still hold personal data). */
 function purgeOldEnquiries() {
   var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
   if (!sh || sh.getLastRow() < 2) return;
   var cutoff = new Date(); cutoff.setMonth(cutoff.getMonth() - RETENTION_MONTHS);
+  var spamCutoff = new Date(); spamCutoff.setDate(spamCutoff.getDate() - SPAM_RETENTION_DAYS);
   var values = sh.getRange(2, 1, sh.getLastRow() - 1, HEADERS.length).getValues();
   for (var i = values.length - 1; i >= 0; i--) {
     var status = values[i][8], last = values[i][9] || values[i][0];
     var d = last instanceof Date ? last : new Date(String(last).replace(' ', 'T') + ':00+04:00');
+    var got = values[i][0] instanceof Date ? values[i][0] : new Date(String(values[i][0]).replace(' ', 'T') + ':00+04:00');
+    if (status === 'Spam' && !isNaN(got) && got < spamCutoff) { sh.deleteRow(i + 2); continue; }
     if (status !== 'Client' && !isNaN(d) && d < cutoff) sh.deleteRow(i + 2);
   }
 }

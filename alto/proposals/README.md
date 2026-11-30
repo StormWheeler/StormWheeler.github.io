@@ -1,5 +1,7 @@
 # Proposals: not live
 
+**Update 30 Nov 2026:** the owner said go. All items below are now built and staged (About wording, privacy v1.1, cookie v1.2, v12 language files, frame protection, Code.gs spam purge plus the SETUP note), pending Security's fresh review. Once they're published, this folder is history.
+
 Work prepared for the "Review #2" round (About wording, privacy notice, frame protection, enquiry-form hardening). The owner has not yet said go for this round, so none of it is on the live or staging site.
 
 - frame-protection.html: block to add at the top of the site head code (`alto/head-code.html`). Tested; pending owner go, then Security review.

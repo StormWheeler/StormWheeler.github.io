@@ -41,6 +41,7 @@ Send the URL from step B7. Claude registers it as a Webflow *form submission* we
 - Change **Status** as you go: New → Contacted → Qualified → Client (or Not a fit / Closed).
 - Update **Last contact** when you speak to someone; the 24-month clean-up counts from that date.
 - Rows marked **Client** are never deleted automatically.
+- **Spam:** enquiries that look like spam (more than 2 links, a web address in the name, an email address that isn't valid, or obvious spam words) are saved with Status **Spam** and send no Telegram alert. **Once a week, filter the Status column to Spam and glance through it:** a real enquiry that happens to contain several links lands there too. If one is real, change its Status to New. Spam rows are deleted automatically 30 days after they arrive.
 - Add your own columns to the right of *Submission ID* if you need them.
 
 ## If something stops working
