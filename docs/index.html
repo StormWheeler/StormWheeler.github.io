@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Storm Wheeler · How I think, how I work</title>
-<meta name="description" content="Storm Wheeler, project manager in Dubai. Not a CV: the principles I work by, how I handle problems, and what I'm building now.">
+<meta name="description" content="Storm Wheeler, entrepreneur in Dubai. Not a CV: the principles I work by, how I handle problems, and why AI should leave people more in control.">
 <link rel="canonical" href="https://stormwheeler.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://stormwheeler.github.io/">
 <meta property="og:title" content="Storm Wheeler · How I think, how I work">
-<meta property="og:description" content="The principles I work by, how I handle problems, and what I'm building now.">
+<meta property="og:description" content="The principles I work by, how I handle problems, and why AI should leave people more in control.">
 <meta property="og:image" content="https://stormwheeler.github.io/images/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fbfbf9">
@@ -216,11 +216,20 @@
   .now .arr { font-size: 28px; color: var(--live); transition: transform .2s; }
   .now:hover .arr { transform: translate(3px, -3px); }
 
+  /* AI: three controls */
+  .ctrl { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 44px; border: 1.5px solid var(--ink); }
+  .ctrl article { padding: 30px 30px 34px; }
+  .ctrl article + article { border-left: 1px solid var(--rule); }
+  .ctrl svg { display: block; width: 56px; height: 56px; margin: 0 0 18px -4px; }
+  .ctrl svg * { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+  .ctrl svg .hot { stroke: var(--live); stroke-width: 3; }
+  .ctrl svg .dot { fill: var(--sheet); }
+  .ctrl h3 { font-weight: 600; font-size: 22px; line-height: 1.22; letter-spacing: -0.01em; margin: 8px 0 10px; }
+  .ctrl p { font-size: 17px; line-height: 1.55; color: var(--ink-2); }
+  .ctrl + .now { max-width: none; margin-top: 18px; }
+
   /* Contact */
-  .help { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 900px; margin: 30px 0 44px; }
-  .help div { border-top: 3px solid var(--ink); padding-top: 16px; }
-  .help h3 { font-weight: 600; font-size: 21px; margin-bottom: 6px; }
-  .help p { font-size: 17px; line-height: 1.55; color: var(--ink-2); }
+  .sec .intro.gap { margin-bottom: 40px; }
   form { max-width: 640px; }
   form label { display: block; font: 500 13px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px; }
   form input, form textarea {
@@ -254,6 +263,8 @@
     .flow { grid-template-columns: 1fr 1fr; row-gap: 40px; }
     .flow li:last-child::after { display: none; }
     .detail { grid-template-columns: 1fr; }
+    .ctrl { grid-template-columns: 1fr; }
+    .ctrl article + article { border-left: 0; border-top: 1px solid var(--rule); }
     .detail .txt { border-right: 0; border-bottom: 1.5px solid var(--ink); }
     .tb { grid-template-columns: 1fr 1fr 1fr; }
     .tb div:nth-child(1) { grid-column: 1 / -1; border-bottom: 1px solid var(--ink); }
@@ -272,7 +283,7 @@
     .ph::before, .ph::after { width: 18px; height: 18px; }
     .ph::before { top: -7px; left: -7px; } .ph::after { bottom: -7px; right: -7px; }
     .fig figcaption { flex-direction: column; gap: 0; margin-top: 16px; }
-    .board, .flow, .opts, .help, .plans { grid-template-columns: 1fr; }
+    .board, .flow, .opts, .plans { grid-template-columns: 1fr; }
     .board { row-gap: 36px; }
     .flow { row-gap: 0; border-left: 2px solid var(--ink); }
     .flow li { border-top: 0; padding: 0 0 28px 22px; }
@@ -283,6 +294,7 @@
     .plans figure + figure { border-left: 0; border-top: 1px solid var(--rule); }
     .plans svg { max-width: 280px; }
     .opt { padding: 22px; }
+    .ctrl article { padding: 24px 22px 26px; }
     .rev, .rev tbody, .rev tr, .rev td { display: block; width: auto; }
     .rev thead { display: none; }
     .rev tr { padding: 18px 18px 20px; border-bottom: 1px solid var(--rule); }
@@ -311,7 +323,7 @@
   <nav aria-label="Sections">
     <a href="#principles">Principles</a>
     <a href="#problems">Problems</a>
-    <a href="#record">Record</a>
+    <a href="#now">AI</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
@@ -322,9 +334,9 @@
       <span class="src" aria-hidden="true">~</span>
       <div class="hero-grid">
         <div>
-          <span class="des live">Project manager · AI workflows · Dubai</span>
+          <span class="des live">Entrepreneur · AI systems · Dubai</span>
           <h1>I would rather do it right than do it fast.</h1>
-          <p class="lede">This page is not a CV. It's a drawing of how I think: the principles I work by, what I do when a problem lands on my desk, and what I'm building now. The projects, dates and certificates are in <a href="https://storm-wheeler.netlify.app/">my portfolio</a>.</p>
+          <p class="lede">This page is not a CV. It's a drawing of how I think: the principles I work by, what I do when a problem lands on my desk, and why I believe AI should leave people more in control. The work behind it is in <a href="https://storm-wheeler.netlify.app/">my portfolio</a>.</p>
           <div class="cta">
             <a class="btn solid" href="#principles">Follow the line <span aria-hidden="true">↓</span></a>
             <a class="btn" href="https://storm-wheeler.netlify.app/">View portfolio <span aria-hidden="true">↗</span></a>
@@ -424,7 +436,7 @@
       <span class="node" aria-hidden="true"></span>
       <span class="des live">Under pressure</span>
       <h2>When time runs short, there are two ways to go.</h2>
-      <p class="intro">In live events the deadline is fixed, so pressure always arrives sooner or later. That's when you find out what a team really values.</p>
+      <p class="intro">I learned this on live event sites, where the date never moves. It's just as true in business: pressure always arrives, and that's when you find out what a team really values.</p>
       <div class="switch" id="switch">
         <svg viewBox="0 0 640 190" aria-hidden="true">
           <path class="sw-line sw-in" d="M16 95H230"/>
@@ -465,19 +477,57 @@
     </div>
   </section>
 
+  <section class="sec" id="now">
+    <div class="wrap railed">
+      <span class="node" aria-hidden="true"></span>
+      <span class="des live">On AI · What I build now</span>
+      <h2>AI should leave you more in control, not less.</h2>
+      <p class="intro">Today I build my own things, and most of that is AI systems. I think about them the way I think about a site: the system carries the routine work, and a person stays in charge of it.</p>
+      <div class="ctrl">
+        <article>
+          <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="30" r="16"/><path d="M12.7 17.1L8.9 13.9M28 10V5M43.3 17.1l3.8-3.2"/><path class="hot" d="M28 30l10-8.4"/></svg>
+          <span class="des">Selector</span>
+          <h3>The system does the routine. You keep the decisions.</h3>
+          <p>Automation should support judgement, not replace it. The repetitive work goes to the machine so your attention goes where it counts.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="18"/><path d="M16 31a12 12 0 0 1 24 0"/><path class="hot" d="M28 35l9-15"/></svg>
+          <span class="des">Meter</span>
+          <h3>You can always see what it did.</h3>
+          <p>A system has to stay understandable, especially under stress. If nobody can check its work, it isn't finished.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M4 34h11M41 34h11"/><path class="hot" d="M18 34l19-14"/><circle class="dot" cx="18" cy="34" r="3"/><circle class="dot" cx="40" cy="34" r="3"/></svg>
+          <span class="des">Isolator</span>
+          <h3>There is always an off switch.</h3>
+          <p>Whatever runs on its own should be easy to pause, correct or take back by hand. Control stays with the people who answer for the result.</p>
+        </article>
+      </div>
+      <a class="now" href="https://altioraai.com/">
+        <div>
+          <span class="des">Where I'm building it</span>
+          <h3>Altiora AI</h3>
+          <p>AI systems for hospitality, events and venues. Visit altioraai.com</p>
+        </div>
+        <span class="arr" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+
   <section class="sec" id="record">
     <div class="wrap railed">
       <span class="node" aria-hidden="true"></span>
-      <span class="des live">The record</span>
-      <h2>Where these ideas were tested.</h2>
-      <p class="intro">Read it like a revision history: the same drawing, improved each time. The full detail is in the portfolio.</p>
+      <span class="des live">The foundation</span>
+      <h2>What the work taught me.</h2>
+      <p class="intro">Before I built my own things, I delivered other people's. Read it like a revision history: the same drawing, improved each time. The detail is in my portfolio.</p>
       <table class="rev">
-        <thead><tr><th>Rev</th><th>Where</th><th>What it added</th></tr></thead>
+        <thead><tr><th>Rev</th><th>Where</th><th>What it taught me</th></tr></thead>
         <tbody>
-          <tr><td class="r">A</td><td class="w">South Africa</td><td><strong>Qualified electrician</strong>I learned the trade from the ground up. It taught me that how something is built at the start decides how it behaves at the end.</td></tr>
-          <tr><td class="r">B</td><td class="w">South Africa</td><td><strong>Maintenance supervisor</strong>I led a team of five and helped automate a manual production line, so people could move on to more valuable work.</td></tr>
-          <tr><td class="r">C</td><td class="w">Dubai · 2022–2026</td><td><strong>Project manager, live events</strong>I ran site services for events across the UAE, including two years running the power on a national-scale parade. Then I set it up so the team could run it without me.</td></tr>
-          <tr><td class="r">D</td><td class="w">Japan · 2026</td><td><strong>Venue power, Asian Games</strong>I worked to a new country's standards, through a translator, against a fixed race day. Nothing failed, and nobody had a reason to notice. That's the point.</td></tr>
+          <tr><td class="r">A</td><td class="w">South Africa</td><td><strong>Build it right at the start.</strong>I qualified as an electrician and learned the trade from the ground up. How something is built at the start decides how it behaves at the end.</td></tr>
+          <tr><td class="r">B</td><td class="w">South Africa</td><td><strong>Free people up for better work.</strong>I led a maintenance team of five and helped automate a manual production line, so people could move on to more valuable work.</td></tr>
+          <tr><td class="r">C</td><td class="w">Dubai · 2022–2026</td><td><strong>Make it run without you.</strong>I delivered live event sites across the UAE to dates that never move, including two years running the power on a national-scale parade. Then I set it up so the team could run it without me.</td></tr>
+          <tr><td class="r">D</td><td class="w">UAE</td><td><strong>Learn the commercial side.</strong>Alongside events, I led business development in the UAE for an enterprise AI company. It's where building business systems with AI started for me.</td></tr>
+          <tr><td class="r">E</td><td class="w">Japan · 2026</td><td><strong>Confirm, don't assume.</strong>I ran venue power at the Asian Games, to a new country's standards and through a translator. Nothing failed, and nobody had a reason to notice. That's the point.</td></tr>
         </tbody>
       </table>
       <div class="after cta">
@@ -486,38 +536,12 @@
     </div>
   </section>
 
-  <section class="sec" id="now">
-    <div class="wrap railed">
-      <span class="node" aria-hidden="true"></span>
-      <span class="des live">Now · Rev E, in progress</span>
-      <h2>What I'm building now.</h2>
-      <p class="intro">Most of my energy now goes into AI workflows: systems that take repetitive work off people's plates, so their judgement goes where it counts. It's the same thinking as running a site, applied to how a business runs.</p>
-      <a class="now" href="https://altioraai.com/">
-        <div>
-          <span class="des">Altiora AI</span>
-          <h3>AI systems for hospitality, events and venues.</h3>
-          <p>Built in the UAE. Visit altioraai.com</p>
-        </div>
-        <span class="arr" aria-hidden="true">↗</span>
-      </a>
-    </div>
-  </section>
-
   <section class="sec" id="contact">
     <div class="wrap railed">
       <span class="node" aria-hidden="true"></span>
       <span class="des live">Contact</span>
-      <h2>If you have a problem worth solving, let's talk.</h2>
-      <div class="help">
-        <div>
-          <h3>Project management</h3>
-          <p>Delivery to fixed dates. Live events, site services, and teams that need to hold a standard under pressure.</p>
-        </div>
-        <div>
-          <h3>AI workflows</h3>
-          <p>Processes that should run themselves. Built carefully, so people stay in charge of the decisions.</p>
-        </div>
-      </div>
+      <h2>If this is how you think too, let's talk.</h2>
+      <p class="intro gap">It might be a business that should run smoother, or work that has to land on a date that won't move. Either way, I'm happy to think it through with you.</p>
       <form action="https://formspree.io/f/meeaplbv" method="POST">
         <label for="email">Your email</label>
         <input id="email" name="email" type="email" autocomplete="email" required>
@@ -542,7 +566,7 @@
         <div><span class="k">Sheet</span><span class="v">1 of 1</span></div>
       </div>
       <div class="foot">
-        <span>© 2026 Storm Wheeler</span>
+        <span>© 2027 Storm Wheeler</span>
         <span><a href="https://storm-wheeler.netlify.app/">Portfolio</a> · <a href="#top">Back to top</a></span>
       </div>
     </div>
